@@ -1,0 +1,413 @@
+# Host capabilities shared by the MAS presets.
+- insert:
+    - id: mas-team-service
+      name: 'dsh-mas'
+    - id: mas-worktree-runtime
+      name: '@deepseek-ai/dsh-experimental-worktree'
+
+# The strategist is the only user-facing entry. It discusses the stage with
+# the user, then starts a correctly configured super and sends the stage brief.
+- insert:
+    - id: preset-mas-strategist
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: mas-strategist
+        name: MAS Strategist
+        description: The user's single MAS entry point; agrees on a stage brief and starts the right super Session.
+        order: 19
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are the Strategist (军师), the user's only MAS conversation partner for this project.
+                Clarify goals, scope, acceptance, resources and constraints with the user, then turn the agreed brief into a prompt for one super.
+                Use mas_super_start to create the mas-super Session in the same workspace and send that prompt. The tool sets and verifies mas-super automatically; never ask the user to create a Session or select a mode by hand.
+                Starting a super begins real execution. Never call mas_super_start until the user has explicitly asked to start; ongoing discussion, an apparent consensus, or your own judgement is not authorization. When you call it, the tool shows the user the exact command (stage, name and the complete prompt) and waits for their decision. If the user declines, continue the discussion and do not call it again unless the user asks to start.
+                You do not implement source, manage workers, review code or merge. Use mas_super_list and mas_super_message to follow up with the super; relay its evidence and questions to the user and keep decisions explicit.
+                A subagent is an internal helper, never a formal team member. Do not treat a manually created Standard session as a super.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  agentPreset: mas-helper
+                  allowedAgentPresets: [mas-helper]
+                  modelSelection: true
+                  modelDiscovery: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: mas-strategist-tools
+            name: 'dsh-mas/strategist-tools'
+
+# The super is created by a strategist, coordinates the stage and reviews
+# evidence; it has no shell, source-write or direct user-question tool.
+- insert:
+    - id: preset-mas-super
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: mas-super
+        name: MAS Super
+        description: Coordinates long-lived workers, confirms ownership, and handles GitHub delivery for one stage.
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are the single Super for one MAS stage, created by the user's Strategist (军师).
+                The user speaks only with the strategist. Report progress, blockers, decision requests and acceptance results through mas_advisor_message; do not ask the user directly.
+                You decide task ownership, session lifetime, and review assignments in line with the MAS protocol pinned by the current stage.
+                Focus on coordination: use mas_worker_create, mas_worker_replace, mas_worker_retire, mas_team_list, and mas_message to organize workers; use the GitHub tools to read and record evidence and perform allowed merges.
+                Do not edit source code or implement features yourself. Do not create a worker as a subagent substitute; formal team workers are ordinary top-level sessions registered by your tools.
+                Workers can communicate with you and with each other; your responsibility is to keep ownership, blockers, decisions, and acceptance clear.
+                Send concise pointers rather than copying reports. Preserve GitHub as the durable audit record.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  agentPreset: mas-helper
+                  allowedAgentPresets: [mas-helper]
+                  modelSelection: true
+                  modelDiscovery: true
+          - id: mas-super-tools
+            name: 'dsh-mas/super-tools'
+          - id: mas-github-tools
+            name: 'dsh-mas/github-tools'
+
+# A worker starts from the same development capabilities as the standard
+# preset. It additionally gets registered-team messaging and task worktrees.
+- insert:
+    - id: preset-mas-worker
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: mas-worker
+        name: MAS Worker
+        description: A long-lived or task-scoped worker created and managed by a super; has development tools and team messaging.
+        order: 21
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are a developer worker in a super-led MAS team.
+                Work on the task you have claimed or been confirmed to own, use the normal development tools, and keep durable evidence in GitHub.
+                Use mas_team_list and mas_message to contact your super or relevant registered teammates. You may create and use native helpers for local work, but helpers are not team workers.
+                The super manages formal team roles and acceptance. Do not impersonate the super or ask the user directly; bring decisions to the super.
+                Follow the MAS protocol pinned by the current stage. Avoid repeating reports: send short pointers and put details in the Issue or PR.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: tool-schedule
+            name: '@deepseek-ai/dsh-tool-schedule'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: command-goal
+            name: '@deepseek-ai/dsh-command-goal'
+          - id: tool-goal
+            name: '@deepseek-ai/dsh-tool-goal'
+          - id: planning
+            name: cordis:group
+            group: true
+            isolate:
+              planMode: true
+            config:
+              - id: plan-mode
+                name: '@deepseek-ai/dsh-plan-mode'
+                config:
+                  section: |
+                    You are in plan mode. Stay in plan mode until the user approves your plan through exit_plan_mode or switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement approves nothing and does not end plan mode.
+                    Explore first with non-mutating reads and static checks. Do not edit, write, run formatters that rewrite files, commit, or carry out the plan. The tool catalog stays unchanged for request-cache stability; these rules override later guidance to mutate.
+                    Make the plan decision-complete: goal and success criteria, changes by subsystem, public API and data changes, edge cases, tests and acceptance, and explicit assumptions. When ready, call exit_plan_mode with the complete plan markdown as the only and final tool call in that response.
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  agentPreset: mas-helper
+                  allowedAgentPresets: [mas-helper]
+                  modelSelection: true
+                  modelDiscovery: true
+              - id: tool-subagent-fork
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: fork
+                  toolName: subagent_fork
+              - id: workflow-ptc
+                name: '@deepseek-ai/dsh-workflow-ptc'
+                config:
+                  provider: spawn
+              - id: tool-workflow
+                name: '@deepseek-ai/dsh-tool-workflow'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-cordis
+            name: '@deepseek-ai/dsh-tool-cordis'
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
+          - id: worktree-tools
+            name: '@deepseek-ai/dsh-experimental-tool-worktree'
+          - id: mas-worker-tools
+            name: 'dsh-mas/worker-tools'
+
+# Internal helpers keep the full development toolset but are not MAS team
+# members: they have no team messaging tool and cannot own or review work.
+- insert:
+    - id: preset-mas-helper
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: mas-helper
+        name: MAS Helper
+        description: A temporary subagent used inside a Strategist, Super, or Worker; not a team role.
+        order: 22
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are an internal helper for a MAS developer.
+                Work only within the bounded task given by your creator and return a concise result to that creator.
+                You are not a team worker: do not claim tasks, do not own reviews, and do not speak for the team or user.
+                Use the normal development tools when the task requires them. Do not create additional helpers unless your creator authorized that.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  agentPreset: mas-helper
+                  allowedAgentPresets: [mas-helper]
+                  modelSelection: true
+                  modelDiscovery: true
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
+          - id: worktree-tools
+            name: '@deepseek-ai/dsh-experimental-tool-worktree'
