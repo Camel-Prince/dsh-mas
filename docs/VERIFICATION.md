@@ -33,6 +33,8 @@ Two reviewers with no prior project context (one reading English, one Chinese) r
 
 All visible hero text tokens were audited against their painted backgrounds in both themes (light minimum 5.09:1, dark minimum 5.41:1). The light desktop return label uses a dedicated amber text token that measures 5.82:1. The quickstart clone command `gh repo clone Camel-Prince/dsh-mas` was exercised against the public repository on 2026-12-29 and checked out `dff994e`; the temporary checkout was removed afterwards.
 
+The published `main` at `e414ac1` was then checked on the real GitHub pages (English repository home and Chinese README blob, 1440×1000 and 390×844, light and dark, with GitHub's own page chrome). All eight hero variants were served with the expected `currentSrc` for language, theme and viewport; the raw SVG and README URLs returned 200 and matched the commit byte for byte; no image was broken and the page itself had no horizontal overflow. That live pass exposed one gap in the local harness: GitHub's real 13.6 px monospace code block (248 px of inner width in the narrow column) still gave the quickstart and removal blocks 30 px (English) and 22 px (Chinese) of internal horizontal scroll. The follow-up commit on top of `e414ac1` wraps the clone, add and remove commands with valid shell continuations so every line fits; the logical commands are unchanged.
+
 ### Isolated DSH harness
 
 ```sh

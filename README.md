@@ -47,11 +47,12 @@ You need DSH `0.3.0-rc.3` (Web or Desktop Web profile), a Node.js runtime that D
 This preview is not published on npm. Build the package from source:
 
 ```sh
-gh repo clone Camel-Prince/dsh-mas
+gh repo clone \
+  Camel-Prince/dsh-mas
 cd dsh-mas
 npm pack
-dsh plugin --profile web add \
-  ./dsh-mas-0.2.2.tgz
+dsh plugin --profile web \
+  add ./dsh-mas-0.2.2.tgz
 ```
 
 Restart the DSH app that serves this profile. Open a new chat session and choose **MAS Strategist** (preset `mas-strategist`). Do not start a Supervisor yourself — the Strategist does that, after your approval.
@@ -65,8 +66,8 @@ Restart the DSH app that serves this profile. Open a new chat session and choose
 To remove it later, run the command below and restart DSH. Chat history and local storage remain; the [reference](docs/REFERENCE.md) covers rollback.
 
 ```sh
-dsh plugin --profile web remove \
-  dsh-mas
+dsh plugin --profile web \
+  remove dsh-mas
 ```
 
 ## Before you rely on it

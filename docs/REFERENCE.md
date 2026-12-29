@@ -50,12 +50,13 @@ DSH `0.3.0-rc.3` itself declares `node: ^24.22.3 || >=26.13.1`. The checks ran u
 There is no verified npm-registry publication and no release `.tgz` asset for this preview. Build a tarball from this repository; do not expect `dsh plugin add dsh-mas` to resolve from a registry.
 
 ```sh
-gh repo clone Camel-Prince/dsh-mas
+gh repo clone \
+  Camel-Prince/dsh-mas
 cd dsh-mas
 npm pack
 # produces dsh-mas-0.2.2.tgz in this directory
-dsh plugin --profile web add \
-  ./dsh-mas-0.2.2.tgz
+dsh plugin --profile web \
+  add ./dsh-mas-0.2.2.tgz
 ```
 
 If you use a tarball built or published later, pass its actual path and filename to the same command. The DSH plugin command forwards to the profile's package manager and installs the declared `zod` dependency. Host `@deepseek-ai/*` packages are peer dependencies supplied by DSH; they are not bundled into this package. **Restart the DSH Web/Desktop process that serves the profile after installation.** Then open a new session and choose **MAS Strategist** (preset ID `mas-strategist`). Do not start a Supervisor manually for the normal flow: the Strategist creates the correctly configured one.
@@ -93,8 +94,8 @@ Report sensitive findings privately as described in [SECURITY.md](../SECURITY.md
 From a shell with the same DSH installation and profile:
 
 ```sh
-dsh plugin --profile web remove \
-  dsh-mas
+dsh plugin --profile web \
+  remove dsh-mas
 ```
 
 Then restart the DSH process. Removal does not delete existing DSH Session history or the profile's local storage domains. Back up the profile if you need it; do not hand-edit live storage. To roll back, install a known-good earlier tarball with the command above and restart. Storage schema and preset compatibility across versions are not guaranteed in this preview.

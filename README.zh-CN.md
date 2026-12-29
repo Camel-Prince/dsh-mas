@@ -47,11 +47,12 @@
 本次预览尚未发布到 npm，请从源码自行打包：
 
 ```sh
-gh repo clone Camel-Prince/dsh-mas
+gh repo clone \
+  Camel-Prince/dsh-mas
 cd dsh-mas
 npm pack
-dsh plugin --profile web add \
-  ./dsh-mas-0.2.2.tgz
+dsh plugin --profile web \
+  add ./dsh-mas-0.2.2.tgz
 ```
 
 重启提供这个 profile 的 DSH 应用。开一个新会话，选择 **MAS Strategist**（军师，预设 ID `mas-strategist`）。不用自己启动督导——军师会在你批准之后做这件事。
@@ -65,8 +66,8 @@ dsh plugin --profile web add \
 以后要移除，运行下面的命令并重启 DSH。会话历史和本地存储会保留，回滚办法见[参考文档](docs/REFERENCE.md)。
 
 ```sh
-dsh plugin --profile web remove \
-  dsh-mas
+dsh plugin --profile web \
+  remove dsh-mas
 ```
 
 ## 用之前要心里有数

@@ -76,7 +76,7 @@ test('both READMEs document the version-matched tarball install and removal comm
     // Join backslash-newline continuations before comparing the logical command.
     const shell = readme.replace(/\\\r?\n[ \t]*/g, '')
     assert.match(readme, /npm pack/)
-    assert.ok(readme.includes('gh repo clone Camel-Prince/dsh-mas'))
+    assert.ok(shell.includes('gh repo clone Camel-Prince/dsh-mas'))
     assert.ok(shell.includes(`dsh plugin --profile web add ./${expectedTarball}`))
     assert.ok(shell.includes('dsh plugin --profile web remove dsh-mas'))
     assert.ok(readme.includes('mas-strategist'))
