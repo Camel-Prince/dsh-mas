@@ -1,7 +1,7 @@
 {
   "name": "dsh-mas",
   "version": "0.2.2",
-  "description": "Strategist-entered multi-agent software development for DeepSeek Harness, with GitHub-backed evidence and review.",
+  "description": "A small AI software team behind one DeepSeek Harness conversation, with independent review and GitHub-backed evidence.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://github.com/Camel-Prince/dsh-mas#readme",
@@ -15,7 +15,9 @@
   "scripts": {
     "test": "npm run test:unit && npm run test:isolated",
     "test:unit": "node --test test/github.test.mjs test/package.test.mjs test/docs.test.mjs",
-    "test:isolated": "node test/run-isolated.mjs"
+    "test:isolated": "node test/run-isolated.mjs",
+    "hero": "node scripts/hero.mjs",
+    "check:hero": "node scripts/hero.mjs --check"
   },
   "exports": {
     ".": "./src/index.js",

@@ -3,8 +3,10 @@ import { access, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
+import { HERO_VARIANTS, heroFilename, renderHero } from '../scripts/hero.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const HERO_BASE = 'https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/'
 
 function headingSlug(text) {
   return text
@@ -53,6 +55,12 @@ function linksOf(markdown) {
     }
   }
   return links
+}
+
+function decodeEntities(text) {
+  return text
+    .replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>')
+    .replaceAll('&quot;', '"').replaceAll('&#39;', "'")
 }
 
 async function markdownFiles(dir = root) {
@@ -113,14 +121,72 @@ test('Markdown local file links and same-document anchors resolve', async () => 
   }
 })
 
-test('public READMEs use neutral namespaces and no private host paths', async () => {
-  for (const file of ['README.md', 'README.zh-CN.md']) {
+test('both READMEs use their generated language-matched hero for light, dark and narrow views', async () => {
+  for (const [file, language] of [['README.md', 'en'], ['README.zh-CN.md', 'zh']]) {
     const text = await readFile(path.join(root, file), 'utf8')
-    assert.match(text, /dsh_mas_roster/)
-    assert.match(text, /dsh_mas_supers/)
+    const expected = [
+      `${HERO_BASE}hero-${language}-light.svg`,
+      `${HERO_BASE}hero-${language}-dark.svg`,
+      `${HERO_BASE}hero-${language}-light-mobile.svg`,
+      `${HERO_BASE}hero-${language}-dark-mobile.svg`,
+    ]
+    const referenced = [...text.matchAll(/(?:srcset|src)="([^"]+\.svg)"/g)].map(match => match[1])
+    assert.deepEqual([...new Set(referenced)].sort(), expected.sort(), `${file}: hero references`)
+    for (const url of expected) {
+      const local = path.join(root, 'docs', 'assets', path.basename(new URL(url).pathname))
+      await access(local)
+    }
+    assert.match(text, new RegExp(`media="\\(prefers-color-scheme: dark\\) and \\(max-width: 1100px\\)" srcset="${HERO_BASE}hero-${language}-dark-mobile\\.svg"`))
+    assert.match(text, new RegExp(`media="\\(prefers-color-scheme: dark\\)" srcset="${HERO_BASE}hero-${language}-dark\\.svg"`))
+    assert.match(text, new RegExp(`media="\\(max-width: 1100px\\)" srcset="${HERO_BASE}hero-${language}-light-mobile\\.svg"`))
+    assert.match(text, new RegExp(`<img src="${HERO_BASE}hero-${language}-light\\.svg" alt="[^"]{80,}" width="100%">`))
+    assert.doesNotMatch(text, /```mermaid/)
+    assert.ok(text.split('\n').length <= 120, `${file}: homepage should stay short`)
+    assert.ok(text.includes('docs/REFERENCE.md'), `${file}: detail store should be linked`)
   }
+})
+
+test('generated hero SVGs are current, self-contained and both languages are labelled', async () => {
+  for (const variant of HERO_VARIANTS) {
+    const [language, theme, layout = 'desktop'] = variant.split('-')
+    const filename = heroFilename(language, theme, layout === 'mobile' ? 'mobile' : 'desktop')
+    const svg = await readFile(path.join(root, 'docs', 'assets', filename), 'utf8')
+    assert.equal(svg, renderHero(language, theme, layout === 'mobile' ? 'mobile' : 'desktop'), `${filename}: run node scripts/hero.mjs`)
+    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 [0-9]+ [0-9]+" role="img"/)
+    assert.match(svg, /<title id="hero-title">/)
+    assert.match(svg, /<desc id="hero-desc">/)
+    assert.match(svg, /<rect width="[0-9]+" height="[0-9]+" fill="#[0-9A-Fa-f]{6}"\/>/)
+    assert.match(svg, language === 'en' ? /Strategist/ : /军师/)
+    assert.doesNotMatch(svg, /<image\b/, `${filename}: must stay vector, not embed a raster`)
+    assert.doesNotMatch(svg, /(?:xlink:)?href=["']/, `${filename}: must not load external resources`)
+    const external = [...svg.matchAll(/https?:\/\/[^"' )<]+/g)].map(match => match[0])
+      .filter(url => url !== 'http://www.w3.org/2000/svg')
+    assert.deepEqual(external, [], `${filename}: external URLs are not allowed`)
+  }
+  const light = await readFile(path.join(root, 'docs', 'assets', 'hero-en-light.svg'), 'utf8')
+  const dark = await readFile(path.join(root, 'docs', 'assets', 'hero-en-dark.svg'), 'utf8')
+  const mobile = await readFile(path.join(root, 'docs', 'assets', 'hero-en-light-mobile.svg'), 'utf8')
+  assert.notEqual(light, dark)
+  assert.notEqual(light, mobile)
+
+  for (const [file, language] of [['README.md', 'en'], ['README.zh-CN.md', 'zh']]) {
+    const readme = await readFile(path.join(root, file), 'utf8')
+    const alt = decodeEntities(readme.match(/<img [^>]*alt="([^"]+)"/)[1])
+    const svg = await readFile(path.join(root, 'docs', 'assets', `hero-${language}-light.svg`), 'utf8')
+    const desc = decodeEntities(svg.match(/<desc id="hero-desc">([^<]+)<\/desc>/)[1])
+    assert.equal(alt, desc, `${file}: alt text must match the hero's generated description`)
+  }
+})
+
+test('public text uses neutral namespaces and has no old-brand or private host paths', async () => {
+  const reference = await readFile(path.join(root, 'docs', 'REFERENCE.md'), 'utf8')
+  assert.match(reference, /dsh_mas_roster/)
+  assert.match(reference, /dsh_mas_supers/)
+  // Built from parts so this test's own pattern never matches during the scan.
+  const oldBrand = new RegExp(['sym', 'bio'].join(''), 'i')
   for (const file of await publicTextFiles()) {
     const text = await readFile(file, 'utf8')
     assert.doesNotMatch(text, /\/(?:Users|home|private\/tmp|var\/folders)\//)
+    assert.doesNotMatch(text, oldBrand, `${path.relative(root, file)}: old brand or private project reference`)
   }
 })

@@ -22,8 +22,16 @@ npm run test:unit
 Result: **passed**. The run covers:
 
 - `test/github.test.mjs`: Issue/PR normalization through a fake `gh`, argument-array invocation (not a shell), and a required full 40-character head SHA plus merge method.
-- `test/package.test.mjs`: standalone manifest and exports; `zod` retained; DSH-only peer dependency set; neutral `dsh_mas_roster` / `dsh_mas_supers` domain declarations; version-matched install/removal commands in both READMEs; and an `npm pack --dry-run --json` inventory containing runtime files, both READMEs, `LICENSE`, `THIRD_PARTY_NOTICES.md`, and all five copied third-party license texts.
-- `test/docs.test.mjs`: local Markdown file targets and same-document anchors resolve; READMEs use the neutral storage names; all public text files are checked for private absolute host paths.
+- `test/package.test.mjs`: standalone manifest and exports; `zod` retained; DSH-only peer dependency set; neutral `dsh_mas_roster` / `dsh_mas_supers` domain declarations; version-matched install/removal commands in both READMEs; and an `npm pack --dry-run --json` inventory containing runtime files, both READMEs, `LICENSE`, `THIRD_PARTY_NOTICES.md`, all five copied third-party license texts, `docs/REFERENCE.md`, and all eight hero SVGs.
+- `test/docs.test.mjs`: local Markdown file targets and same-document anchors resolve; both READMEs link the four generated hero variants for their language with light, dark and narrow media conditions, and their alt text matches the SVG description; the eight SVGs are current with `scripts/hero.mjs`, self-contained, raster-free, and labelled in the right language; the reference uses the neutral storage names; all public text files are checked for private absolute host paths and old-brand references.
+
+### Homepage rendering checks
+
+The old live repository homepage was captured before the rewrite at 1440×1000 and 390×844, in light and dark mode, in headless Chrome. The candidate READMEs were rendered from the GitHub Markdown API (GFM, repository context) with `github-markdown-css` 5.8.1 in headless Chrome at the repository-home content widths, 838 px and 324 px, in both themes. The Markdown API round-trip keeps the `<source media>` attributes and the image's `width="100%"`; each render selected the expected source — the 1280×838 desktop hero at 838 px and the 600×1190 compact hero at 324 px — with the light or dark palette matching the page. The screenshots and notes are kept outside the package as review evidence and are not committed.
+
+Two reviewers with no prior project context (one reading English, one Chinese) read only the rendered opening screen and retold what the product is, why it helps and how a stage moves. Their findings about role names, who forms the team, where the record lives and how acceptance happens were revised before review; a second read of the revised first screen confirmed the gaps were addressed.
+
+All visible hero text tokens were audited against their painted backgrounds in both themes (light minimum 5.09:1, dark minimum 5.41:1). The light desktop return label uses a dedicated amber text token that measures 5.82:1. The quickstart clone command `gh repo clone Camel-Prince/dsh-mas` was exercised against the public repository on 2026-12-29 and checked out `dff994e`; the temporary checkout was removed afterwards.
 
 ### Isolated DSH harness
 
@@ -59,7 +67,7 @@ The harness ran the profile install with package-manager offline mode and a loca
 npm pack --dry-run --json
 ```
 
-The tarball contains 31 files in `dsh-mas-0.2.2.tgz`, including `LICENSE`, `THIRD_PARTY_NOTICES.md`, all `licenses/*.txt`, `cordis.patch.yml`, `locale/*.json`, runtime `src/*.js`, both READMEs, docs, and the project integration example. Tests are not part of the tarball.
+The tarball contains 40 files in `dsh-mas-0.2.2.tgz`, including `LICENSE`, `THIRD_PARTY_NOTICES.md`, all `licenses/*.txt`, `cordis.patch.yml`, `locale/*.json`, runtime `src/*.js`, both READMEs, the eight hero SVGs under `docs/assets/`, `docs/REFERENCE.md`, the other docs, and the project integration example. Tests and the hero generator script are not part of the tarball.
 
 ### Disposable `web`-profile install
 
@@ -88,5 +96,3 @@ The five texts under `licenses/` were compared byte-for-byte with the installed 
 - No real GitHub mutation (Issue creation, comment, close, or merge) was executed by this extraction's automated suite. The GitHub adapter tests use a fake `gh`; the isolated suite's optional live read path was not enabled.
 - No browser interaction with the DSH GUI was automated. Installation was exercised through the DSH CLI and tarball/profile loading.
 - Windows, Linux, other DSH releases, npm-registry publication, cross-machine coordination, background GitHub polling, and automatic Super handoff are outside the verified scope.
-
-The internal protocol was exercised in a large runtime refactor before this public package was extracted. That claim is background, not a substitute for the reproducible checks listed here.

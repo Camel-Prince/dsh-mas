@@ -21,6 +21,8 @@ npm pack --dry-run --json
 
 For documentation changes, also run your Markdown link checker and check for stale references to renamed tools or storage domains. Changes to presets, tool descriptions, approval text, or fixtures must update both the English and Chinese README when those texts are described there.
 
+The README hero images are generated: edit `scripts/hero.mjs`, then run `npm run hero`. The eight language/theme/layout copies stay in sync through that one file, and `npm test` (also `npm run check:hero`) fails if the committed SVGs under `docs/assets/` are stale. Do not hand-edit those SVGs, and keep the homepage short by putting role, tool, compatibility, security, install, and legal detail in `docs/REFERENCE.md`.
+
 ## Compatibility and public scope
 
 - Preserve the per-stage roles (`mas-strategist`, `mas-super`, `mas-worker`, `mas-helper`), role checks, and the requirement that `mas_super_start` obtain explicit user approval before creating anything.

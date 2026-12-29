@@ -2,7 +2,7 @@
 
 > **Status:** current protocol, version 1.1.
 >
-> **Scope:** software development with DeepSeek Harness when work benefits from multiple sessions, persistent role context, and evidence that spans tasks and stages. Presets, tools, and installation are described by the `dsh-mas` README; this document states the rules those tools support.
+> **Scope:** software development with DeepSeek Harness when work benefits from multiple sessions, persistent role context, and evidence that spans tasks and stages. Presets, tools, and installation are described by the [dsh-mas README](../README.md) and [reference](REFERENCE.md); this document states the rules those tools support.
 >
 > Version 1.1 adds the **Strategist (军师)** as the user's single entry point. The Strategist agrees on a stage brief with the user and creates one `mas-super` Session through an approval-gated tool. Only after the user sees the complete command and explicitly approves it is the Super created and the brief sent. A stage that started under an earlier version keeps its recorded rules; it is not silently switched.
 
@@ -194,4 +194,4 @@ This edition takes effect for stages adopted after it. A protocol update applies
 
 An implementation may change tool names and connections with DSH versions without changing the protocol's constraints: the user entry point, the distinction between long-lived roles and Helpers, unique ownership, independent review, GitHub as the authoritative record, and final user acceptance. Protocol changes must leave a new version and the stages to which it applies.
 
-Implementation, installation, and verification are documented by the [dsh-mas README](../README.md) and [verification note](VERIFICATION.md).
+Implementation, installation, and verification are documented by the [dsh-mas README](../README.md), [reference](REFERENCE.md), and [verification note](VERIFICATION.md).

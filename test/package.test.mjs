@@ -5,6 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { test } from 'node:test'
+import { HERO_VARIANTS } from '../scripts/hero.mjs'
 
 const exec = promisify(execFile)
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -72,12 +73,18 @@ test('both READMEs document the version-matched tarball install and removal comm
   const expectedTarball = `dsh-mas-${manifest.version}.tgz`
   for (const language of ['README.md', 'README.zh-CN.md']) {
     const readme = await readFile(path.join(root, language), 'utf8')
+    // Join backslash-newline continuations before comparing the logical command.
+    const shell = readme.replace(/\\\r?\n[ \t]*/g, '')
     assert.match(readme, /npm pack/)
-    assert.ok(readme.includes(`dsh plugin --profile web add ./${expectedTarball}`))
-    assert.ok(readme.includes('dsh plugin --profile web remove dsh-mas'))
-    assert.ok(readme.includes('mas_super_start'))
+    assert.ok(readme.includes('gh repo clone Camel-Prince/dsh-mas'))
+    assert.ok(shell.includes(`dsh plugin --profile web add ./${expectedTarball}`))
+    assert.ok(shell.includes('dsh plugin --profile web remove dsh-mas'))
+    assert.ok(readme.includes('mas-strategist'))
     assert.ok(readme.includes('Approve and start'))
+    assert.ok(readme.includes('Not now'))
   }
+  const reference = await readFile(path.join(root, 'docs', 'REFERENCE.md'), 'utf8')
+  assert.ok(reference.includes('mas_super_start'), 'the reference explains the approval-gated start tool')
 })
 
 test('npm pack contains runtime files and the license/notice set', async () => {
@@ -112,6 +119,8 @@ test('npm pack contains runtime files and the license/notice set', async () => {
     'src/strategist-tools.js',
     'src/super-tools.js',
     'src/worker-tools.js',
+    'docs/REFERENCE.md',
+    ...HERO_VARIANTS.map(variant => `docs/assets/hero-${variant}.svg`),
   ]) {
     assert.ok(files.has(required), `packed tarball must contain ${required}`)
   }

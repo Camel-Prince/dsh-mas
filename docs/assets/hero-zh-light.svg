@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 838" role="img" aria-labelledby="hero-title hero-desc">
+<title id="hero-title">dsh-mas：一场对话，一支团队，每一步都有记录</title>
+<desc id="hero-desc">一个阶段的流程。你和军师在同一场对话里双向商量。你先看到完整计划，再批准开工。之后军师才启动一名督导；督导统筹工作，请来各有分工、各自记住自己那部分工作的 Worker。Worker 把改动交评审，由没写这份改动的人独立检查。GitHub 留下 Issue、Pull request，以及合并已审确切版本的记录。结果经军师回到你这里，最后由你验收。</desc>
+<defs>
+    <filter id="soft" x="-12%" y="-25%" width="124%" height="160%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#1B2B22" flood-opacity="0.07"/></filter>
+    <marker id="arrowSage" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1.2 1.2 8.8 5 1.2 8.8Z" fill="#4E7564"/></marker>
+    <marker id="arrowLine" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1.2 1.2 8.8 5 1.2 8.8Z" fill="#93AD9E"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1.2 1.2 8.8 5 1.2 8.8Z" fill="#B47731"/></marker>
+  </defs>
+<rect width="1280" height="838" fill="#FAF6EC"/>
+<text x="56" y="54" font-size="14" font-weight="600" fill="#50665A" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" letter-spacing="2.1">一支团队，就在一场对话背后</text>
+<text x="1224" y="56" font-size="25" font-weight="600" fill="#17261F" text-anchor="end" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif">dsh-mas</text>
+<rect x="288" y="86" width="952" height="520" rx="32" fill="#EAF1E8" stroke="#C8D9CD" stroke-width="1.2"/>
+<g filter="url(#soft)">
+    <rect x="32" y="114" width="210" height="112" rx="22" fill="#FFF8EA" stroke="#DABB8B" stroke-width="1.6"/>
+    <circle cx="68" cy="170" r="21" fill="#F7E7CC" stroke="#B47731" stroke-width="1.5"/>
+    <svg x="56" y="158" width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="#38260F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#38260F"><circle cx="24" cy="16" r="6.6"/><path d="M10.7 39c1.7-8 7-12.2 13.3-12.2S35.6 31 37.3 39"/></svg>
+    <text x="100" y="164" font-size="28" font-weight="600" fill="#17261F" text-anchor="start" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif">你</text>
+    <text x="100" y="190" font-size="18.5" font-weight="400" fill="#50665A" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">只找一个入口</text>
+  </g>
+<path d="M242 160 H316" fill="none" stroke="#4E7564" stroke-width="2.2" marker-end="url(#arrowSage)"/>
+<path d="M316 180 H242" fill="none" stroke="#4E7564" stroke-width="2.2" marker-end="url(#arrowSage)"/>
+<circle cx="279" cy="170" r="16" fill="#FAF6EC" stroke="#B9CDBF" stroke-width="1.5"/>
+<svg x="267" y="158" width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="#4E7564" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#4E7564"><path d="M8 9h27a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H21l-8 7v-7h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5Z"/><circle cx="15.5" cy="20" r="1.7" fill="currentColor" stroke="none"/><circle cx="24" cy="20" r="1.7" fill="currentColor" stroke="none"/><circle cx="32.5" cy="20" r="1.7" fill="currentColor" stroke="none"/></svg>
+<g filter="url(#soft)">
+    <rect x="316" y="114" width="348" height="112" rx="22" fill="#FFFDF8" stroke="#B9CDBF" stroke-width="1.6"/>
+    <rect x="338" y="144" width="52" height="52" rx="15.6" fill="#D9E7DC"/><svg x="350.22" y="156.22" width="27.560000000000002" height="27.560000000000002" viewBox="0 0 48 48" fill="none" stroke="#4E7564" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#4E7564"><path d="M8 9h27a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H21l-8 7v-7h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5Z"/><circle cx="15.5" cy="20" r="1.7" fill="currentColor" stroke="none"/><circle cx="24" cy="20" r="1.7" fill="currentColor" stroke="none"/><circle cx="32.5" cy="20" r="1.7" fill="currentColor" stroke="none"/></svg>
+    <text x="406" y="167" font-size="35" font-weight="600" fill="#17261F" text-anchor="start" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif">军师</text>
+    <text x="406" y="193" font-size="19" font-weight="400" fill="#50665A" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">你的规划者，也是唯一对接人</text>
+  </g>
+<line x1="664" y1="170" x2="700" y2="170" stroke="#4E7564" stroke-width="2.2" marker-end="url(#arrowSage)"/>
+<g filter="url(#soft)">
+    <rect x="700" y="114" width="384" height="112" rx="22" fill="#F7E7CC" stroke="#D2A05C" stroke-width="2"/>
+    <circle cx="750" cy="170" r="27" fill="#B47731" opacity="0.16"/>
+    <svg x="735" y="154" width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#B47731" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#B47731"><circle cx="24" cy="24" r="17"/><path d="m15.5 24.4 6.1 6.1 11.4-12.4"/></svg>
+    <text x="790" y="167" font-size="28" font-weight="600" fill="#17261F" text-anchor="start" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif">你批准，才开始</text>
+    <text x="790" y="195" font-size="18.5" font-weight="400" fill="#50665A" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">完整计划先给你看</text>
+  </g>
+<line x1="892" y1="226" x2="892" y2="270" stroke="#4E7564" stroke-width="2.2" marker-end="url(#arrowSage)"/>
+<g filter="url(#soft)">
+    <rect x="708" y="270" width="368" height="112" rx="22" fill="#FFFDF8" stroke="#B9CDBF" stroke-width="1.6"/>
+    <rect x="730" y="300" width="52" height="52" rx="15.6" fill="#D9E7DC"/><svg x="742.22" y="312.22" width="27.560000000000002" height="27.560000000000002" viewBox="0 0 48 48" fill="none" stroke="#4E7564" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#4E7564"><circle cx="24" cy="9.5" r="4"/><circle cx="9.5" cy="38" r="4"/><circle cx="38.5" cy="38" r="4"/><path d="M24 13.5v9M24 22.5H9.5v11.5M24 22.5h14.5v11.5"/></svg>
+    <text x="798" y="323" font-size="35" font-weight="600" fill="#17261F" text-anchor="start" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif">督导</text>
+    <text x="798" y="349" font-size="19" font-weight="400" fill="#50665A" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">Supervisor · 统筹团队与评审</text>
+  </g>
+<path d="M892 382 V408 H488 V430" fill="none" stroke="#4E7564" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrowSage)"/>
+<path d="M892 408 H1062 V430" fill="none" stroke="#4E7564" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrowSage)"/>
+<g filter="url(#soft)">
+    <rect x="316" y="430" width="344" height="144" rx="22" fill="#FFFDF8" stroke="#B9CDBF" stroke-width="1.6"/>
+    <rect x="338" y="476" width="52" height="52" rx="15.6" fill="#D9E7DC"/><svg x="350.22" y="488.22" width="27.560000000000002" height="27.560000000000002" viewBox="0 0 48 48" fill="none" stroke="#4E7564" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#4E7564"><rect x="17" y="6" width="24" height="29" rx="5"/><rect x="11.5" y="11.5" width="24" height="29" rx="5"/><rect x="6" y="17" width="24" height="29" rx="5"/><path d="M12 26h11M12 32h11M12 38h7"/></svg>
+    <text x="406" y="499" font-size="35" font-weight="600" fill="#17261F" text-anchor="start" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif">Workers</text>
+    <text x="406" y="525" font-size="19" font-weight="400" fill="#50665A" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">各有分工，各自记住自己的事</text>
+  </g>
+<g filter="url(#soft)">
+    <rect x="912" y="430" width="300" height="144" rx="22" fill="#FFFDF8" stroke="#B9CDBF" stroke-width="1.6"/>
+    <rect x="934" y="476" width="52" height="52" rx="15.6" fill="#D9E7DC"/><svg x="946.22" y="488.22" width="27.560000000000002" height="27.560000000000002" viewBox="0 0 48 48" fill="none" stroke="#4E7564" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#4E7564"><path d="M5 24c6-8.8 12-13 19-13s13 4.2 19 13c-6 8.8-12 13-19 13S11 32.8 5 24Z"/><circle cx="24" cy="24" r="6"/><path d="m21 24 2.2 2.2 4.2-4.7" stroke-width="2"/></svg>
+    <text x="1002" y="499" font-size="35" font-weight="600" fill="#17261F" text-anchor="start" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif">评审者</text>
+    <text x="1002" y="525" font-size="19" font-weight="400" fill="#50665A" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">没写这份改动</text>
+  </g>
+<line x1="660" y1="502" x2="912" y2="502" stroke="#93AD9E" stroke-width="2.2" marker-end="url(#arrowLine)"/>
+<rect x="736" y="467" width="100" height="26" rx="13" fill="#EAF1E8"/>
+<text x="786" y="485" font-size="17" font-weight="400" fill="#50665A" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">提交评审</text>
+<line x1="764" y1="606" x2="764" y2="632" stroke="#4E7564" stroke-width="2.2" marker-end="url(#arrowSage)"/>
+<rect x="288" y="632" width="952" height="138" rx="24" fill="#1E3028"/>
+<text x="316" y="660" font-size="13" font-weight="600" fill="#B7C9BC" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" letter-spacing="1.9">GITHUB · 留下的记录</text>
+<svg x="316" y="681" width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="#E3EFE5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#E3EFE5"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4.5" fill="currentColor" stroke="none"/></svg>
+    <text x="366" y="700" font-size="25" font-weight="600" fill="#F8F2E4" text-anchor="start" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif">Issue</text>
+    <text x="366" y="724" font-size="17" font-weight="400" fill="#B7C9BC" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">范围与唯一负责人</text>
+<path d="M604 692h14m-5-5 5 5-5 5" fill="none" stroke="#B7C9BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg x="630" y="681" width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="#E3EFE5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#E3EFE5"><circle cx="12" cy="10" r="3.5"/><circle cx="12" cy="38" r="3.5"/><circle cx="36" cy="30" r="3.5"/><path d="M12 13.5v21M24 10h6a6 6 0 0 1 6 6v10.5"/></svg>
+    <text x="680" y="700" font-size="25" font-weight="600" fill="#F8F2E4" text-anchor="start" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif">Pull request</text>
+    <text x="680" y="724" font-size="17" font-weight="400" fill="#B7C9BC" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">改动 · 检查 · 评审</text>
+<path d="M924 692h14m-5-5 5 5-5 5" fill="none" stroke="#B7C9BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg x="950" y="681" width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="#E3EFE5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#E3EFE5"><circle cx="12" cy="10" r="3.5"/><circle cx="12" cy="38" r="3.5"/><circle cx="36" cy="24" r="3.5"/><path d="M12 13.5c0 12 8 14 20 14M12 38c0-11 8-14 20-14"/></svg>
+    <text x="1000" y="700" font-size="25" font-weight="600" fill="#F8F2E4" text-anchor="start" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif">合并</text>
+    <text x="1000" y="724" font-size="17" font-weight="400" fill="#B7C9BC" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">就是评审过的那个版本</text>
+<g filter="url(#soft)">
+    <rect x="32" y="632" width="210" height="112" rx="22" fill="#FFF8EA" stroke="#DABB8B" stroke-width="1.6"/>
+    <circle cx="68" cy="688" r="21" fill="#F7E7CC" stroke="#B47731" stroke-width="1.5"/>
+    <svg x="56" y="676" width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="#38260F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#38260F"><circle cx="24" cy="24" r="17"/><path d="m15.5 24.4 6.1 6.1 11.4-12.4"/></svg>
+    <text x="100" y="682" font-size="27" font-weight="600" fill="#17261F" text-anchor="start" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif">你来验收</text>
+    <text x="100" y="708" font-size="18.5" font-weight="400" fill="#50665A" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">满意后告诉军师</text>
+  </g>
+<path d="M1083 770 V806 H148 V744" fill="none" stroke="#B47731" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrowAmber)"/>
+<text x="600" y="790" font-size="17" font-weight="400" fill="#87551A" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">结果经军师回到你这里</text>
+</svg>

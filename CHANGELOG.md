@@ -2,6 +2,12 @@
 
 All notable changes to the standalone `dsh-mas` package are recorded here. This changelog begins with the first standalone public preview.
 
+## [Unreleased]
+
+- Rewrote both READMEs as a short product introduction: one plain-language promise, the approval-to-acceptance story in everyday words, and a compact security summary. Full preset, tool, permission, compatibility, install and legal reference moved to `docs/REFERENCE.md`.
+- Replaced the ASCII and Mermaid homepage diagrams with original vector hero illustrations in English and Chinese, with light, dark and compact mobile variants generated from `scripts/hero.mjs`.
+- Strengthened documentation and package checks: generated hero assets must be current and self-contained, every hero variant must be linked from its README and shipped in the tarball, and public text is scanned for old-brand and private-path references.
+
 ## [0.2.2] - 2026-12-29
 
 First standalone public preview.
