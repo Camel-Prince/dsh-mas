@@ -7,10 +7,8 @@
 > **Early public preview.** dsh-mas v0.2.2, tested with DSH `0.3.0-rc.3`. [Source-available](LICENSE), [not OSI open source](#license).
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 1100px)" srcset="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-en-dark-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-en-dark.svg">
-  <source media="(max-width: 1100px)" srcset="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-en-light-mobile.svg">
-  <img src="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-en-light.svg" alt="A flow through one stage. You and the Strategist talk both ways in one window. You approve the start after seeing the full plan. Only then does the Strategist start one Supervisor, who coordinates the work and brings in Workers, each keeping their own memory. A Worker sends a change for review to a Reviewer who did not write it. GitHub records the Issue, the pull request and the merge of the exact reviewed version. The result returns through the Strategist, and you accept it." width="100%">
+  <source media="(max-width: 1100px)" srcset="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-en-mobile.svg">
+  <img src="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-en.svg" alt="A flow through one stage. You and the Strategist talk both ways in one window. You approve the start after seeing the full plan. Only then does the Strategist start one Supervisor, who coordinates the work and brings in Workers, each keeping their own memory. A Worker sends a change for review to a Reviewer who did not write it. GitHub records the Issue, the pull request and the merge of the exact reviewed version. The result returns through the Strategist, and you accept it." width="100%">
 </picture>
 
 *One window for you. Behind it: your Strategist, one Supervisor (shown as MAS Super in DSH), Workers, and a reviewer who did not write the change. GitHub holds the record.*

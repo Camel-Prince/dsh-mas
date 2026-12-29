@@ -7,10 +7,8 @@
 > **早期公开预览。** dsh-mas v0.2.2，已用 DSH `0.3.0-rc.3` 验证。[源码可用](LICENSE)，[不是 OSI 开源](#许可)。
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 1100px)" srcset="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-zh-dark-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-zh-dark.svg">
-  <source media="(max-width: 1100px)" srcset="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-zh-light-mobile.svg">
-  <img src="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-zh-light.svg" alt="一个阶段的流程。你和军师在同一场对话里双向商量。你先看到完整计划，再批准开工。之后军师才启动一名督导；督导统筹工作，请来各有分工、各自记住自己那部分工作的 Worker。Worker 把改动交评审，由没写这份改动的人独立检查。GitHub 留下 Issue、Pull request，以及合并已审确切版本的记录。结果经军师回到你这里，最后由你验收。" width="100%">
+  <source media="(max-width: 1100px)" srcset="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-zh-mobile.svg">
+  <img src="https://raw.githubusercontent.com/Camel-Prince/dsh-mas/main/docs/assets/hero-zh.svg" alt="一个阶段的流程。你和军师在同一场对话里双向商量。你先看到完整计划，再批准开工。之后军师才启动一名督导；督导统筹工作，请来各有分工、各自记住自己那部分工作的 Worker。Worker 把改动交评审，由没写这份改动的人独立检查。GitHub 留下 Issue、Pull request，以及合并已审确切版本的记录。结果经军师回到你这里，最后由你验收。" width="100%">
 </picture>
 
 *你只需要一个入口。后面是军师、一名督导（DSH 中显示为 MAS Super）、各位 Worker，以及没写这份改动的评审者。GitHub 留下记录。*

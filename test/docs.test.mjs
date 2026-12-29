@@ -121,14 +121,12 @@ test('Markdown local file links and same-document anchors resolve', async () => 
   }
 })
 
-test('both READMEs use their generated language-matched hero for light, dark and narrow views', async () => {
+test('both READMEs use the generated language-matched neutral hero for wide and narrow views', async () => {
   for (const [file, language] of [['README.md', 'en'], ['README.zh-CN.md', 'zh']]) {
     const text = await readFile(path.join(root, file), 'utf8')
     const expected = [
-      `${HERO_BASE}hero-${language}-light.svg`,
-      `${HERO_BASE}hero-${language}-dark.svg`,
-      `${HERO_BASE}hero-${language}-light-mobile.svg`,
-      `${HERO_BASE}hero-${language}-dark-mobile.svg`,
+      `${HERO_BASE}hero-${language}.svg`,
+      `${HERO_BASE}hero-${language}-mobile.svg`,
     ]
     const referenced = [...text.matchAll(/(?:srcset|src)="([^"]+\.svg)"/g)].map(match => match[1])
     assert.deepEqual([...new Set(referenced)].sort(), expected.sort(), `${file}: hero references`)
@@ -136,10 +134,10 @@ test('both READMEs use their generated language-matched hero for light, dark and
       const local = path.join(root, 'docs', 'assets', path.basename(new URL(url).pathname))
       await access(local)
     }
-    assert.match(text, new RegExp(`media="\\(prefers-color-scheme: dark\\) and \\(max-width: 1100px\\)" srcset="${HERO_BASE}hero-${language}-dark-mobile\\.svg"`))
-    assert.match(text, new RegExp(`media="\\(prefers-color-scheme: dark\\)" srcset="${HERO_BASE}hero-${language}-dark\\.svg"`))
-    assert.match(text, new RegExp(`media="\\(max-width: 1100px\\)" srcset="${HERO_BASE}hero-${language}-light-mobile\\.svg"`))
-    assert.match(text, new RegExp(`<img src="${HERO_BASE}hero-${language}-light\\.svg" alt="[^"]{80,}" width="100%">`))
+    assert.match(text, new RegExp(`media="\\(max-width: 1100px\\)" srcset="${HERO_BASE}hero-${language}-mobile\\.svg"`))
+    assert.match(text, new RegExp(`<img src="${HERO_BASE}hero-${language}\\.svg" alt="[^"]{80,}" width="100%">`))
+    assert.equal((text.match(/<source /g) ?? []).length, 1, `${file}: one width-only hero source`)
+    assert.doesNotMatch(text, /prefers-color-scheme/, `${file}: GitHub's themed-picture runtime must not rewrite hero sources`)
     assert.doesNotMatch(text, /```mermaid/)
     assert.ok(text.split('\n').length <= 120, `${file}: homepage should stay short`)
     assert.ok(text.includes('docs/REFERENCE.md'), `${file}: detail store should be linked`)
@@ -147,11 +145,14 @@ test('both READMEs use their generated language-matched hero for light, dark and
 })
 
 test('generated hero SVGs are current, self-contained and both languages are labelled', async () => {
+  const assets = await readdir(path.join(root, 'docs', 'assets'))
+  assert.deepEqual(assets.sort(), HERO_VARIANTS.map(variant => `hero-${variant}.svg`).sort(), 'only the four current hero SVGs are tracked')
   for (const variant of HERO_VARIANTS) {
-    const [language, theme, layout = 'desktop'] = variant.split('-')
-    const filename = heroFilename(language, theme, layout === 'mobile' ? 'mobile' : 'desktop')
+    const layout = variant.endsWith('-mobile') ? 'mobile' : 'desktop'
+    const language = layout === 'mobile' ? variant.slice(0, -'-mobile'.length) : variant
+    const filename = heroFilename(language, layout)
     const svg = await readFile(path.join(root, 'docs', 'assets', filename), 'utf8')
-    assert.equal(svg, renderHero(language, theme, layout === 'mobile' ? 'mobile' : 'desktop'), `${filename}: run node scripts/hero.mjs`)
+    assert.equal(svg, renderHero(language, layout), `${filename}: run node scripts/hero.mjs`)
     assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 [0-9]+ [0-9]+" role="img"/)
     assert.match(svg, /<title id="hero-title">/)
     assert.match(svg, /<desc id="hero-desc">/)
@@ -162,17 +163,16 @@ test('generated hero SVGs are current, self-contained and both languages are lab
     const external = [...svg.matchAll(/https?:\/\/[^"' )<]+/g)].map(match => match[0])
       .filter(url => url !== 'http://www.w3.org/2000/svg')
     assert.deepEqual(external, [], `${filename}: external URLs are not allowed`)
+    assert.doesNotMatch(svg, /prefers-color-scheme/, `${filename}: the neutral hero must not depend on OS theme`)
   }
-  const light = await readFile(path.join(root, 'docs', 'assets', 'hero-en-light.svg'), 'utf8')
-  const dark = await readFile(path.join(root, 'docs', 'assets', 'hero-en-dark.svg'), 'utf8')
-  const mobile = await readFile(path.join(root, 'docs', 'assets', 'hero-en-light-mobile.svg'), 'utf8')
-  assert.notEqual(light, dark)
-  assert.notEqual(light, mobile)
+  const wide = await readFile(path.join(root, 'docs', 'assets', 'hero-en.svg'), 'utf8')
+  const mobile = await readFile(path.join(root, 'docs', 'assets', 'hero-en-mobile.svg'), 'utf8')
+  assert.notEqual(wide, mobile)
 
   for (const [file, language] of [['README.md', 'en'], ['README.zh-CN.md', 'zh']]) {
     const readme = await readFile(path.join(root, file), 'utf8')
     const alt = decodeEntities(readme.match(/<img [^>]*alt="([^"]+)"/)[1])
-    const svg = await readFile(path.join(root, 'docs', 'assets', `hero-${language}-light.svg`), 'utf8')
+    const svg = await readFile(path.join(root, 'docs', 'assets', `hero-${language}.svg`), 'utf8')
     const desc = decodeEntities(svg.match(/<desc id="hero-desc">([^<]+)<\/desc>/)[1])
     assert.equal(alt, desc, `${file}: alt text must match the hero's generated description`)
   }

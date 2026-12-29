@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Generates the README hero illustrations. One copy deck per language and one
-// palette per GitHub theme keep the eight self-contained SVGs in sync.
+// neutral forest palette keep the four self-contained SVGs in sync. There is
+// deliberately no prefers-color-scheme source: GitHub's themed-picture runtime
+// rewrites theme sources and would defeat the narrow-width art direction.
 //
 //   node scripts/hero.mjs          write docs/assets/hero-*.svg
 //   node scripts/hero.mjs --check  exit 1 if any committed SVG is stale
@@ -13,8 +15,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DEFAULT_OUT = path.join(root, 'docs', 'assets')
 
 export const HERO_VARIANTS = Object.freeze([
-  'en-light', 'en-dark', 'en-light-mobile', 'en-dark-mobile',
-  'zh-light', 'zh-dark', 'zh-light-mobile', 'zh-dark-mobile',
+  'en', 'en-mobile', 'zh', 'zh-mobile',
 ])
 
 const COPY = {
@@ -60,27 +61,15 @@ const COPY = {
   },
 }
 
-export const THEMES = {
-  light: {
-    bg: '#FAF6EC', panel: '#EAF1E8', panelStroke: '#C8D9CD',
-    card: '#FFFDF8', cardStroke: '#B9CDBF', ink: '#17261F', muted: '#50665A',
-    sage: '#4E7564', sageLight: '#D9E7DC', line: '#93AD9E',
-    amber: '#B47731', amberText: '#87551A', amberSoft: '#F7E7CC', amberStroke: '#D2A05C', amberInk: '#38260F',
-    warm: '#FFF8EA', warmStroke: '#DABB8B',
-    recordBg: '#1E3028', recordInk: '#F8F2E4', recordMuted: '#B7C9BC', recordLine: '#3E5B4E',
-    recordCard: '#273E33', recordIcon: '#E3EFE5', shadow: '#1B2B22',
-  },
-  dark: {
-    bg: '#0F1612', panel: '#16241D', panelStroke: '#2C4337',
-    card: '#1B2D24', cardStroke: '#3A5747', ink: '#F2ECDD', muted: '#A9BBAE',
-    sage: '#96BEA7', sageLight: '#21392D', line: '#587A68',
-    amber: '#E4A75C', amberText: '#E4A75C', amberSoft: '#382B19', amberStroke: '#876236', amberInk: '#F6E9D3',
-    warm: '#2A2419', warmStroke: '#6C5737',
-    recordBg: '#E8F0E6', recordInk: '#18261F', recordMuted: '#4F6558', recordLine: '#BCCFC1',
-    recordCard: '#F8FBF6', recordIcon: '#1F3A2E', shadow: '#000000',
-  },
-}
-
+export const THEME = Object.freeze({
+  bg: '#0F1612', panel: '#16241D', panelStroke: '#2C4337',
+  card: '#1B2D24', cardStroke: '#3A5747', ink: '#F2ECDD', muted: '#A9BBAE',
+  sage: '#96BEA7', sageLight: '#21392D', line: '#587A68',
+  amber: '#E4A75C', amberText: '#E4A75C', amberSoft: '#382B19', amberStroke: '#876236', amberInk: '#F6E9D3',
+  warm: '#2A2419', warmStroke: '#6C5737',
+  recordBg: '#E8F0E6', recordInk: '#18261F', recordMuted: '#4F6558', recordLine: '#BCCFC1',
+  recordCard: '#F8FBF6', recordIcon: '#1F3A2E', shadow: '#000000',
+})
 const sans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
 const display = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif"
 
@@ -288,14 +277,14 @@ function mobile(copy, theme) {
   return wrapSvg({ width: W, height: H, copy, theme, body: parts.join('\n') })
 }
 
-export function renderHero(lang, themeName, layout = 'desktop') {
+export function renderHero(lang, layout = 'desktop') {
   if (!COPY[lang]) throw new Error(`unknown hero language: ${lang}`)
-  if (!THEMES[themeName]) throw new Error(`unknown hero theme: ${themeName}`)
-  return layout === 'mobile' ? mobile(COPY[lang], THEMES[themeName]) : desktop(COPY[lang], THEMES[themeName])
+  if (layout !== 'desktop' && layout !== 'mobile') throw new Error(`unknown hero layout: ${layout}`)
+  return layout === 'mobile' ? mobile(COPY[lang], THEME) : desktop(COPY[lang], THEME)
 }
 
-export function heroFilename(lang, themeName, layout = 'desktop') {
-  return `hero-${lang}-${themeName}${layout === 'mobile' ? '-mobile' : ''}.svg`
+export function heroFilename(lang, layout = 'desktop') {
+  return `hero-${lang}${layout === 'mobile' ? '-mobile' : ''}.svg`
 }
 
 async function main() {
@@ -303,11 +292,11 @@ async function main() {
   const outDir = DEFAULT_OUT
   const stale = []
   for (const variant of HERO_VARIANTS) {
-    const [lang, themeName, rest] = variant.split('-')
-    const layout = rest === 'mobile' ? 'mobile' : 'desktop'
-    const filename = heroFilename(lang, themeName, layout)
+    const layout = variant.endsWith('-mobile') ? 'mobile' : 'desktop'
+    const lang = layout === 'mobile' ? variant.slice(0, -'-mobile'.length) : variant
+    const filename = heroFilename(lang, layout)
     const target = path.join(outDir, filename)
-    const svg = renderHero(lang, themeName, layout)
+    const svg = renderHero(lang, layout)
     if (check) {
       const actual = await readFile(target, 'utf8').catch(() => null)
       if (actual !== svg) stale.push(filename)
